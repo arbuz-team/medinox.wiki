@@ -1,1 +1,0 @@
-[Przekieruj](https://github.com/arbuz-team/medinox/wiki/svd)
