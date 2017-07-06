@@ -1,7 +1,10 @@
 # Jak to działa?
+
 W modelu bazy danych zapisana jest informacja dotycząca położenia istniejącego rekordu (position) oraz przesunięcia względem niego (direction).
+
 ## Model:
 Model bazy danych musi dziedziczyć po klasie `Abstract_Model`
+
 ## View:
 Zarządzanie elementami odbywa się poprzez klasę `Position_Manager`. Należy utworzyć obiekt tej klasy, a następnie wykorzystać jedną z dostępnych opcji:
 
@@ -39,3 +42,22 @@ Otrzymuje zmienną `direction` (other_value) i zwraca enum klasy Direction.
 Zmienia położenie elementu o podanej pozycji 
 
 ***
+
+# Rozwiązanie problemu językowego i pozycjonowania jednocześnie
+
+## Wstęp
+Pozycjonowanie odbywa się poprzez nadanie rekordowi unikalnej wartości liczbowej w kolumnie `position` tak, aby nie było przerw między elementami (... 2 3 4 ...). Dodawanie kolejnego elementu następuje poprzez dodanie go przed lub po wybranym elemencie. 
+
+Wersję językową elementu ustawiamy poprzez uzupełnienie kolumny `language` w modelu bazy danych.
+
+## Problem
+Ustawianie jednocześnie unikalnych wartości dla pozycjonowania i języka, powoduje problem dziur między wartościami pozycjonowania, ponieważ elementy mogą posiadać przeplatanie nadaną wartość językową w kolumnach `language` i `position`.
+
+## Rozwiązanie
+Na stronie wyświetlane są jedynie elementy z tylko jednego wybranego języka. Ograniczenie do dodawania nowego elementu jako poprzedzającego lub następnego od elementu wybranego nie pozwala na tworzenie elementów poza granicami pierwszego elementu językowego - inaczej: elementy są grupowane w/g języka np:
+
+        {
+            1: 'en', 2: 'en', 3: 'en', 
+            4: 'pl', 5: 'pl', 
+            6: 'de'
+        }
