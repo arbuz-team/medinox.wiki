@@ -1,4 +1,4 @@
-**# Pozycjonowanie rekordów w modelach bazy danych**
+# **Pozycjonowanie rekordów w modelach bazy danych**
 # Jak to działa?
 
 W modelu bazy danych zapisana jest informacja dotycząca położenia istniejącego rekordu (position) oraz przesunięcia względem niego (direction).
