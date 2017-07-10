@@ -8,3 +8,4 @@ Wyróżniamy kilka tytułów:
 * Refactored
 * Corrected
 * Fixed
+* Todo
