@@ -16,7 +16,7 @@
 * plugins.**close_dialog**
 
 + plugins.**reload_root_sign_in** - Przeładowuje fragmenty strony związane z rootem.
-+ plugins.**reload_user_sign_in** - Przeładowuje fragmenty strony związane z użytkown ikiem.
++ plugins.**reload_user_sign_in** - Przeładowuje fragmenty strony związane z użytkownikiem.
 
 - plugins.**reload_navigation**
 - plugins.**reload_header**
