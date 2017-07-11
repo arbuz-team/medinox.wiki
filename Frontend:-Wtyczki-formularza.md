@@ -2,7 +2,7 @@
 
 ## Event button
 ### Przeznaczenie
-Event button to przycisk służący do uruchamiania ogólnodostępnych wydarzeń na stronie.
+Event button to przycisk służący do uruchamiania [ogólnodostępnych wydarzeń](https://github.com/arbuz-team/medinox/wiki/Frontend:-Og%C3%B3lnodost%C4%99pne-wydarzenia) na stronie.
 
 ### Jak używać?
 ```
