@@ -1,0 +1,2 @@
+## Opis
+Okno dialogowe
