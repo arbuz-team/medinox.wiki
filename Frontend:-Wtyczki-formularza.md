@@ -1,13 +1,15 @@
+[Cofnij](https://github.com/arbuz-team/medinox/wiki/Frontend:-Spis-tre%C5%9Bci)
+
 ## Lista
 * [auto form](#auto-form)
 * [event button](#event-button)
-* file converter
-* hide form
-* little form
-* post button
-* selected form
-* tooltip
-* validator
+* [file converter](#file-converter)
+* [hide form](#hide-form)
+* [little form](#little-form)
+* [post button](#post-button)
+* [selected form](#selected-form)
+* [tooltip](#tooltip)
+* [validator](#validator)
 
 
 ## Auto form
@@ -65,6 +67,107 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 
 ## File converter
 ### Przeznaczenie
+### Jak używać?
+```html
+<div class="file_shell">
+
+    <!-- pole trzymające plik - jest niewidoczne -->
+    <input class="input" 
+           type="file"
+           autofocus="false" 
+           id="id_image" 
+           name="image" >
+
+    <!-- Przycisk, za pomocą którego otwierasz okno do wybrania pliku -->
+    <button class="button" type="button">Select file</button>
+    <div class="status">{{ field.errors }}</div>
+
+    <!-- Pole, gdzie trafia plik skonwertowany do base64 - jest niewidoczne -->
+    <input class="input"  
+           type="text"
+           autofocus="false" 
+           hidden="true" 
+           id="id_image_base64" 
+           name="image_base64">
+
+    &nbsp;or&nbsp;
+
+    <!-- Pole, gdzie można podać url do zdjęcia -->
+    <input class="input" 
+           type="text" 
+           autofocus="false" 
+           id="id_image_url" 
+           name="image_url" 
+           placeholder="Paste image URL">
+    <div class="status">{{ field.errors }}</div>
+
+    <!-- Jeśli zdjęcia zostały już dodane to poniżej pokazują się ich miniaturki z możliwością usunięcia -->
+    {% if image %}
+        <div class="file-list">
+
+            <div class="file-tile">
+                <div class="file-tile-content">
+                    <img class="file-tile-image" data-src="{{ image.url }}" src="/static/img/pixel.png" alt="image">
+
+                    <div class="file-tile-remove fill-abs">
+                        <button class="button is-icon" type="button">
+                            <span class="button-icon img-waste_bin-64"> &nbsp; </span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="file-tile-title">{{ image.name }}</div>
+            </div>
+
+        </div>
+    {% endif %}
+</div>
+```
+
+
+## Hide form
+### Przeznaczenie
+
+### Jak używać?
+```html
+```
+
+
+## Little form
+### Przeznaczenie
+
+### Jak używać?
+```html
+```
+
+
+## Post button
+### Przeznaczenie
+
+### Jak używać?
+```html
+```
+
+
+## Selected form
+### Przeznaczenie
+
+### Jak używać?
+```html
+```
+
+
+## Tooltip
+### Przeznaczenie
+
+### Jak używać?
+```html
+```
+
+
+## Validator
+### Przeznaczenie
+
 ### Jak używać?
 ```html
 ```
