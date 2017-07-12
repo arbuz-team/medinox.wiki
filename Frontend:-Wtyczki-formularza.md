@@ -15,10 +15,11 @@
 Auto form to formularz, który zależnie od typu jaki posiada przesyła automatycznie wartość swojego pola.
 
 Dzielimy go na poniższe typy, które przesyłają wartość pola:
-* domyślnie       - gdy wartość się zmieni lub zostanie wciśnięty enter
-* `only_enter`    - tylko gdy zostanie wciśnięty enter
-* `always`        - po odpuszczeniu klawisza z klawiatury
-* `only_number_3` - gdy naciśniesz klawisz numeryczny oraz długość wartości jest mniejsza lub równa 3.
+* domyślnie             - gdy wartość się zmieni lub zostanie wciśnięty enter,
+* input[type=checkbox]  - gdy wartość się zmieni,
+* `only_enter`          - tylko gdy zostanie wciśnięty enter,
+* `always`              - po odpuszczeniu klawisza z klawiatury,
+* `only_number_3`       - gdy naciśniesz klawisz numeryczny oraz długość wartości jest mniejsza lub równa 3.
 
 ### Jak używać?
 Żeby formularz był typu `auto_form` musisz nadać rodzicowi formularza lub formularzowi klasę `auto_form` a następnie dodać do każdego pola, które ma być automatycznie przesłane klasę `auto_field`.
