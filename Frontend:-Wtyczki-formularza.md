@@ -49,7 +49,7 @@ Event button to przycisk służący do uruchamiania [ogólnodostępnych wydarze�
 ```HTML+Django
 <button class="[button] event_button [is-brown]"
         type="button"
-        data-name="{wyjątkowa nazwa dla tego typu przycisku}"                     // Obowiązkowe
+        data-name="{wyjątkowa nazwa dla tego typu przycisku}"   // Obowiązkowe
 
         // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
         data-reload="ground header"        // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
@@ -61,7 +61,7 @@ Event button to przycisk służący do uruchamiania [ogólnodostępnych wydarze�
 Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość, by przekształcić każdy inny element w event button.
 ```HTML+Django
 <div class="[button] event_button [is-brown]"
-     data-name="{wyjątkowa nazwa dla tego typu przycisku}"                     // Obowiązkowe
+     data-name="{wyjątkowa nazwa dla tego typu przycisku}"  // Obowiązkowe
 
      // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
      data-reload="ground header"         // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
