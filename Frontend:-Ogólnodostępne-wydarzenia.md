@@ -1,3 +1,5 @@
+[Cofnij](https://github.com/arbuz-team/medinox/wiki/Frontend:-Spis-tre%C5%9Bci)
+
 ## Lista ogólnodostępnych wydarzeń
 
 * **define** - Uruchomienie definiowania wszystkich wydarzeń na stronie.
