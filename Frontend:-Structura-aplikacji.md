@@ -5,12 +5,12 @@ Strona podzielona jest na fragmenty (parts). Treść każdego z fragmentów jest
 
 ## Fragmenty
 Rozróżniamy następujące fragmenty na stronie:
-* cart
-* dialog
-* ground
-* header
-* navigation
-* searcher
+* [cart](https://github.com/arbuz-team/medinox/wiki/Frontend:-Structura-aplikacji:-Cart)
+* [dialog](https://github.com/arbuz-team/medinox/wiki/Frontend:-Structura-aplikacji:-Dialog)
+* [ground](https://github.com/arbuz-team/medinox/wiki/Frontend:-Structura-aplikacji:-Ground)
+* [header](https://github.com/arbuz-team/medinox/wiki/Frontend:-Structura-aplikacji:-Header)
+* [navigation](https://github.com/arbuz-team/medinox/wiki/Frontend:-Structura-aplikacji:-Navigation)
+* [searcher](https://github.com/arbuz-team/medinox/wiki/Frontend:-Structura-aplikacji:-Searcher)
 
 ## Niewidoczne/ruchome fragmenty
 Niektóre z fragmentów na stronie są niewidoczne a przy wykonaniu odpowiedniej czynności stają się widoczne. Tak samo jest z ruchomymi fragmentami - gdy wykonasz odpowiednią czynność wykonują ruch. Odpowiada za to [part_motion](https://github.com/arbuz-team/medinox/wiki/Frontend:-Part-motion).
