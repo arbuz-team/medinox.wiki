@@ -1,2 +1,0 @@
-## Opis
-Główna treść strony.
