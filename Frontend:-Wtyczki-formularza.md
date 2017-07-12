@@ -24,7 +24,7 @@ Dzielimy go na poniższe typy, które przesyłają wartość pola:
 
 ### Jak używać?
 Żeby formularz był typu `auto_form` musisz nadać rodzicowi formularza lub formularzowi klasę `auto_form` a następnie dodać do każdego pola, które ma być automatycznie przesłane klasę `auto_field`.
-```html
+```HTML+Django
 <div class="searcher-searcher [auto_form]">
     <form [class="auto_form"] action="/searcher/" data-origin="filter" data-target="ground">
         <input class="input [auto_field]"
@@ -42,7 +42,7 @@ Dzielimy go na poniższe typy, które przesyłają wartość pola:
 Event button to przycisk służący do uruchamiania [ogólnodostępnych wydarzeń](https://github.com/arbuz-team/medinox/wiki/Frontend:-Og%C3%B3lnodost%C4%99pne-wydarzenia) na stronie.
 
 ### Jak używać?
-```html
+```HTML+Django
 <button class="[button] event_button [is-brown]"
         type="button"
         data-name="{wyjątkowa nazwa dla tego typu przycisku}"                     // Obowiązkowe
@@ -53,7 +53,7 @@ Event button to przycisk służący do uruchamiania [ogólnodostępnych wydarze�
 </button>
 ```
 Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość, by przekształcić każdy inny element w event button.
-```html
+```HTML+Django
 <div class="[button] event_button [is-brown]"
      data-name="{wyjątkowa nazwa dla tego typu przycisku}"                     // Obowiązkowe
      data-reload="{nazwy głównych fragmentów strony oddzielone spacjami}"      // Opcjonalne
@@ -67,7 +67,7 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 ## File converter
 ### Przeznaczenie
 ### Jak używać?
-```html
+```HTML+Django
 <div class="file_shell">
 
     <!-- pole trzymające plik - jest niewidoczne -->
@@ -128,7 +128,7 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 ### Przeznaczenie
 
 ### Jak używać?
-```html
+```HTML+Django
 <div class="little_form" 
      data-origin="little" 
      data-reload="{nazwy głównych fragmentów strony oddzielone spacjami}"      // Opcjonalne
@@ -148,9 +148,10 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 
 ## Post button
 ### Przeznaczenie
+Post button służy do przesyłania danych za pomocą kliknięcia na element. Tekst, który się w nim znajduje zmienia się w raz ze stanem przesyłania danych. Gdy odpowiedź z serwera będzie poprawna wyświetla 'It's done!' oraz wykonuje wszystkie czynności, które zostały zdefiniowane.
 
 ### Jak używać?
-```html
+```HTML+Django
 <button class="[button] post_button"
         type="button"
         data-name="change_something"         // Obowiązkowe - wyjątkowa nazwa dla tego typu przycisku
@@ -162,7 +163,7 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
         data-other_2="zmienna_2:wartosc_2"   // Opcjonalne - jak wyżej
         data-other_3="zmienna_3:wartosc_3"   // Opcjonalne - jak wyżej
 
-        // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
+        // Czynności, które zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
         data-reload="ground header"          // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
         data-redirect="/payment/"            // Opcjonalne - adres, na który zostanie przekierowany fragment 'ground'
         data-event="plugins.close_cart">     // Opcjonalne - ogólnodostępne wydarzenie
@@ -170,7 +171,7 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 </button>
 ```
 lub
-```html
+```HTML+Django
 <div class="[button] post_button"
      data-name="change_something"         // Obowiązkowe - wyjątkowa nazwa dla tego typu przycisku
 
@@ -194,7 +195,39 @@ lub
 ### Przeznaczenie
 
 ### Jak używać?
-```html
+```HTML+Django
+<form class="selected_form" 
+      method="post" action="" 
+      id="form_{{ form_name }}" 
+      data-name="{{ form_name }}" 
+      data-type="{{ form_name }}">
+
+	<div class="title">
+		<span>Contact us:&nbsp;</span>
+
+		<select class="select selected_form-choice" data-important_fields="url product">
+			<option value="{{ form_detail.2.hidden }}" selected>{{ form_detail.2.title }}</option>
+			<option value="{{ form_detail.0.hidden }}">{{ form_detail.0.title }}</option>
+			<option value="{{ form_detail.1.hidden }}">{{ form_detail.1.title }}</option>
+		</select>
+	</div>
+
+	{% for i in form %}
+
+		<div>
+
+			{{ i }}
+			{% include "form/html/field_error.html" %}
+
+		</div>
+
+	{% endfor %}
+
+	<div>
+		<button class="button is-brown" disabled type="submit"> Done </button>
+	</div>
+
+</form>
 ```
 
 
@@ -202,7 +235,32 @@ lub
 ### Przeznaczenie
 
 ### Jak używać?
-```html
+```HTML+Django
+<div class="tooltip align-left align-top">
+    <button class="button tooltip_button is-brown"
+            data-name="{{ paragraph_name }}">
+        Add element
+    </button>
+
+    <div class="tooltip-options">
+        <button class="button dialog_button"
+                data-type="prompt"
+                data-name="{{ paragraph_name }}"
+                data-other_1="index:{{ element.pk }}"
+                data-other_2="direction:up"
+                data-dialog-reload="ground">
+            Before
+        </button>
+        <button class="button dialog_button"
+                data-type="prompt"
+                data-name="{{ paragraph_name }}"
+                data-other_1="index:{{ element.pk }}"
+                data-other_2="direction:down"
+                data-dialog-reload="ground">
+            After
+        </button>
+    </div>
+</div>
 ```
 
 
@@ -210,5 +268,32 @@ lub
 ### Przeznaczenie
 
 ### Jak używać?
-```html
+```HTML+Django
+<form method="post"
+    data-name="{{ form_name }}"
+    data-type="{{ form_name }}"
+    data-test="yes">
+
+    <div class="title"> Root login </div>
+
+    <div>
+        <input class="input" disabled
+               type="text"
+               value="root" />
+    </div>
+
+    {% for i in form %}
+
+        <div>
+            {{ i }}
+            {{ i.errors }}
+        </div>
+
+    {% endfor %}
+
+    <div>
+        <button class="button" disabled type="submit"> Done </button>
+    </div>
+
+</form>
 ```
