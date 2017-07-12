@@ -4,7 +4,6 @@
 * [auto form](#auto-form)
 * [event button](#event-button)
 * [file converter](#file-converter)
-* [hide form](#hide-form)
 * [little form](#little-form)
 * [post button](#post-button)
 * [selected form](#selected-form)
@@ -125,19 +124,25 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 ```
 
 
-## Hide form
-### Przeznaczenie
-
-### Jak używać?
-```html
-```
-
-
 ## Little form
 ### Przeznaczenie
 
 ### Jak używać?
 ```html
+<div class="little_form" 
+     data-origin="little" 
+     data-reload="{nazwy głównych fragmentów strony oddzielone spacjami}"      // Opcjonalne
+     data-redirect="{adres, na który zostanie przekierowany główny fragment}"  // Opcjonalne
+     data-event="{ogólnodostępne wydarzenie np. 'plugins.close_cart'}">        // Opcjonalne
+
+    <input class="input"
+           type="text"
+           data-name="{{ form_name }}"
+           placeholder="Name for new {{ form_name }}">
+
+    <button class="button" type="button">Create</button>
+
+</div>
 ```
 
 
@@ -146,6 +151,42 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 
 ### Jak używać?
 ```html
+<button class="[button] post_button"
+        type="button"
+        data-name="change_something"         // Obowiązkowe - wyjątkowa nazwa dla tego typu przycisku
+
+        // Wartości przesyłane POSTem
+        data-action="change"                 // Opcjonalne - tekst przesyłany w zmiennej POST o nazwie '__button__' 
+        data-value="wartosc"                 // Opcjonalne - tekst przesyłany w zmiennej POST o nazwie 'value'
+        data-other_1="zmienna_1:wartosc_1"   // Opcjonalne - nazwa zmiennej POST oraz jej wartość po dwukropku
+        data-other_2="zmienna_2:wartosc_2"   // Opcjonalne - jak wyżej
+        data-other_3="zmienna_3:wartosc_3"   // Opcjonalne - jak wyżej
+
+        // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
+        data-reload="ground header"          // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
+        data-redirect="/payment/"            // Opcjonalne - adres, na który zostanie przekierowany fragment 'ground'
+        data-event="plugins.close_cart">     // Opcjonalne - ogólnodostępne wydarzenie
+    Prev page
+</button>
+```
+lub
+```html
+<div class="[button] post_button"
+     data-name="change_something"         // Obowiązkowe - wyjątkowa nazwa dla tego typu przycisku
+
+     // Wartości przesyłane POSTem
+     data-action="change"                 // Opcjonalne - tekst przesyłany w zmiennej POST o nazwie '__button__' 
+     data-value="wartosc"                 // Opcjonalne - tekst przesyłany w zmiennej POST o nazwie 'value'
+     data-other_1="zmienna_1:wartosc_1"   // Opcjonalne - nazwa zmiennej POST oraz jej wartość po dwukropku
+     data-other_2="zmienna_2:wartosc_2"   // Opcjonalne - jak wyżej
+     data-other_3="zmienna_3:wartosc_3"   // Opcjonalne - jak wyżej
+
+     // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
+     data-reload="ground header"          // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
+     data-redirect="/payment/"            // Opcjonalne - adres, na który zostanie przekierowany główny fragment
+     data-event="plugins.close_cart">     // Opcjonalne - ogólnodostępne wydarzenie
+    Prev page
+</div>
 ```
 
 
