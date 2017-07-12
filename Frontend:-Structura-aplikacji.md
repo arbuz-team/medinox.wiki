@@ -1,3 +1,5 @@
+[Cofnij](https://github.com/arbuz-team/medinox/wiki/Frontend:-Spis-tre%C5%9Bci)
+
 ## Wstęp
 Strona podzielona jest na fragmenty (parts). Treść każdego z fragmentów jest pobierana indywidualnie przez [part_loader](https://github.com/arbuz-team/medinox/wiki/Frontend:-Part-loader). 
 
