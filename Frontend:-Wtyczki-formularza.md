@@ -26,7 +26,11 @@ Dzielimy go na poniższe typy, które przesyłają wartość pola:
 Żeby formularz był typu `auto_form` musisz nadać rodzicowi formularza lub formularzowi klasę `auto_form` a następnie dodać do każdego pola, które ma być automatycznie przesłane klasę `auto_field`.
 ```HTML+Django
 <div class="searcher-searcher [auto_form]">
-    <form [class="auto_form"] action="/searcher/" data-origin="filter" data-target="ground">
+    <form [class="auto_form"] 
+          action="/searcher/"       // Adres na któr
+          data-origin="filter"      // Obowiązkowe - nazwa zmiennej POST rozpoczynająca i kończąca się dwoma podłogami np. '__filter__'.
+          data-target="ground">     // Główny fragment strony do którego ma zostać załadowany wynik formularza
+
         <input class="input [auto_field]"
                type="text"
 	       name="search"
@@ -46,9 +50,11 @@ Event button to przycisk służący do uruchamiania [ogólnodostępnych wydarze�
 <button class="[button] event_button [is-brown]"
         type="button"
         data-name="{wyjątkowa nazwa dla tego typu przycisku}"                     // Obowiązkowe
-        data-reload="{nazwy głównych fragmentów strony oddzielone spacjami}"      // Opcjonalne
-        data-redirect="{adres, na który zostanie przekierowany główny fragment}"  // Opcjonalne
-        data-event="{ogólnodostępne wydarzenie np. 'plugins.close_cart'}">        // Opcjonalne
+
+        // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
+        data-reload="ground header"        // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
+        data-redirect="/payment/"          // Opcjonalne - adres, na który zostanie przekierowany główny fragment
+        data-event="plugins.close_cart">   // Opcjonalne - ogólnodostępne wydarzenie
     Show changes
 </button>
 ```
@@ -56,9 +62,11 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 ```HTML+Django
 <div class="[button] event_button [is-brown]"
      data-name="{wyjątkowa nazwa dla tego typu przycisku}"                     // Obowiązkowe
-     data-reload="{nazwy głównych fragmentów strony oddzielone spacjami}"      // Opcjonalne
-     data-redirect="{adres, na który zostanie przekierowany główny fragment}"  // Opcjonalne
-     data-event="{ogólnodostępne wydarzenie np. 'plugins.close_cart'}">        // Opcjonalne
+
+     // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
+     data-reload="ground header"         // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
+     data-redirect="/payment/"           // Opcjonalne - adres, na który zostanie przekierowany główny fragment
+     data-event="plugins.close_cart">    // Opcjonalne - ogólnodostępne wydarzenie
     Show changes
 </div>
 ```
@@ -66,6 +74,8 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 
 ## File converter
 ### Przeznaczenie
+File converter to zestaw elementów z odpowiednimi stylami, które współtworzą moduł służący do wygodnego konwertowania plików na `base64` i przesyłanie na serwer.
+
 ### Jak używać?
 ```HTML+Django
 <div class="file_shell">
@@ -130,10 +140,12 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
 ### Jak używać?
 ```HTML+Django
 <div class="little_form" 
-     data-origin="little" 
-     data-reload="{nazwy głównych fragmentów strony oddzielone spacjami}"      // Opcjonalne
-     data-redirect="{adres, na który zostanie przekierowany główny fragment}"  // Opcjonalne
-     data-event="{ogólnodostępne wydarzenie np. 'plugins.close_cart'}">        // Opcjonalne
+     data-origin="little"               // Obowiązkowe - nazwy głównych fragmentów strony oddzielone spacjami
+
+     // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
+     data-reload="ground header"        // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
+     data-redirect="/payment/"          // Opcjonalne - adres, na który zostanie przekierowany główny fragment
+     data-event="plugins.close_cart">   // Opcjonalne - ogólnodostępne wydarzenie
 
     <input class="input"
            type="text"
