@@ -54,7 +54,7 @@ Event button to przycisk służący do uruchamiania [ogólnodostępnych wydarze�
         // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
         data-reload="ground header"        // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
         data-redirect="/payment/"          // Opcjonalne - adres, na który zostanie przekierowany główny fragment
-        data-event="plugins.close_cart">   // Opcjonalne - ogólnodostępne wydarzenie
+        data-event="part.close_cart">   // Opcjonalne - ogólnodostępne wydarzenie
     Show changes
 </button>
 ```
@@ -66,7 +66,7 @@ Event button może lecz nie musi być zwykłym guzikiem. Jest też możliwość,
      // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
      data-reload="ground header"         // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
      data-redirect="/payment/"           // Opcjonalne - adres, na który zostanie przekierowany główny fragment
-     data-event="plugins.close_cart">    // Opcjonalne - ogólnodostępne wydarzenie
+     data-event="part.close_cart">    // Opcjonalne - ogólnodostępne wydarzenie
     Show changes
 </div>
 ```
@@ -145,7 +145,7 @@ File converter to zestaw elementów z odpowiednimi stylami, które współtworz�
      // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
      data-reload="ground header"        // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
      data-redirect="/payment/"          // Opcjonalne - adres, na który zostanie przekierowany główny fragment
-     data-event="plugins.close_cart">   // Opcjonalne - ogólnodostępne wydarzenie
+     data-event="part.close_cart">   // Opcjonalne - ogólnodostępne wydarzenie
 
     <input class="input"
            type="text"
@@ -178,7 +178,7 @@ Post button służy do przesyłania danych za pomocą kliknięcia na element. Te
         // Czynności, które zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
         data-reload="ground header"          // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
         data-redirect="/payment/"            // Opcjonalne - adres, na który zostanie przekierowany fragment 'ground'
-        data-event="plugins.close_cart">     // Opcjonalne - ogólnodostępne wydarzenie
+        data-event="part.close_cart">     // Opcjonalne - ogólnodostępne wydarzenie
     Prev page
 </button>
 ```
@@ -197,7 +197,7 @@ lub
      // Poniższe czynności zostaną wykonane po otrzymaniu poprawnej odpowiedzi od serwera
      data-reload="ground header"          // Opcjonalne - nazwy głównych fragmentów strony oddzielone spacjami
      data-redirect="/payment/"            // Opcjonalne - adres, na który zostanie przekierowany główny fragment
-     data-event="plugins.close_cart">     // Opcjonalne - ogólnodostępne wydarzenie
+     data-event="part.close_cart">     // Opcjonalne - ogólnodostępne wydarzenie
     Prev page
 </div>
 ```
